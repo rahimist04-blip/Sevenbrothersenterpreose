@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Seven Brothers Enterprise — সেরা পণ্য, সেরা দামে</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green-50: #EAF3DE;
+    --green-100: #C0DD97;
+    --green-200: #97C459;
+    --green-400: #639922;
+    --green-600: #3B6D11;
+    --green-800: #27500A;
+    --green-900: #173404;
+    --white: #ffffff;
+    --gray-100: #f5f5f3;
+    --gray-300: #d1d1cc;
+    --gray-600: #6b6b65;
+    --text: #1a1a18;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Hind Siliguri', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--green-800);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .brand-icon {
+    width: 36px; height: 36px;
+    background: var(--green-200);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .brand-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.3px;
+  }
+  .brand-name span { color: var(--green-100); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--green-100);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-actions { display: flex; gap: 10px; align-items: center; }
+  .btn-cart {
+    background: var(--green-100);
+    color: var(--green-900);
+    border: none;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Hind Siliguri', sans-serif;
+    transition: background .2s, transform .15s;
+  }
+  .btn-cart:hover { background: var(--white); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--green-50);
+    padding: 80px 5% 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    background: var(--green-100);
+    border-radius: 50%;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40%;
+    width: 200px; height: 200px;
+    background: var(--green-200);
+    border-radius: 50%;
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green-100);
+    color: var(--green-900);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--green-900);
+    line-height: 1.25;
+    margin-bottom: 16px;
+  }
+  .hero h1 .accent { color: var(--green-600); }
+
+  .hero p {
+    font-size: 16px;
+    color: var(--green-600);
+    line-height: 1.75;
+    max-width: 420px;
+    margin-bottom: 28px;
+  }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+  .btn-primary {
+    background: var(--green-800);
+    color: var(--white);
+    border: none;
+    padding: 13px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Hind Siliguri', sans-serif;
+    transition: background .2s, transform .15s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--green-900); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--green-800);
+    border: 2px solid var(--green-800);
+    padding: 11px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Hind Siliguri', sans-serif;
+    transition: all .2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-secondary:hover { background: var(--green-800); color: var(--white); transform: translateY(-2px); }
+
+  .hero-stats { display: flex; gap: 32px; }
+  .stat-item { text-align: center; }
+  .stat-item .num { font-size: 26px; font-weight: 700; color: var(--green-800); display: block; }
+  .stat-item .lbl { font-size: 13px; color: var(--green-600); }
+
+  .hero-image-wrap {
+    position: relative;
+    z-index: 1;
+  }
+  .hero-card-main {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 12px 48px rgba(59,109,17,0.15);
+    text-align: center;
+  }
+  .hero-card-main .icon-big { font-size: 90px; line-height: 1; }
+  .hero-card-main h3 { font-size: 18px; font-weight: 700; color: var(--green-800); margin-top: 12px; }
+  .hero-card-main p { font-size: 14px; color: var(--green-600); margin-top: 4px; }
+  .hero-badge {
+    position: absolute;
+    top: -12px; left: -16px;
+    background: var(--green-200);
+    color: var(--green-900);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .hero-badge-2 {
+    position: absolute;
+    bottom: 16px; right: -12px;
+    background: var(--green-800);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  /* ── MARQUEE STRIP ── */
+  .strip {
+    background: var(--green-800);
+    color: var(--green-100);
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .strip-inner {
+    display: inline-flex;
+    animation: marquee 20s linear infinite;
+    gap: 48px;
+  }
+  .strip span { font-size: 13px; font-weight: 500; }
+  .strip .dot { color: var(--green-200); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: 72px 5%; }
+  .section-header { margin-bottom: 40px; }
+  .section-tag {
+    display: inline-block;
+    background: var(--green-50);
+    color: var(--green-800);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-header h2 { font-size: 32px; font-weight: 700; color: var(--green-900); }
+  .section-header p { font-size: 15px; color: var(--gray-600); margin-top: 8px; }
+
+  /* ── CATEGORIES ── */
+  .categories { background: var(--white); }
+  .cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
+  .cat-card {
+    background: var(--green-50);
+    border-radius: 14px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all .25s;
+    border: 2px solid transparent;
+  }
+  .cat-card:hover { background: var(--green-100); border-color: var(--green-200); transform: translateY(-4px); }
+  .cat-card .icon { font-size: 36px; margin-bottom: 10px; display: block; }
+  .cat-card h4 { font-size: 14px; font-weight: 600; color: var(--green-800); }
+  .cat-card p { font-size: 12px; color: var(--green-600); margin-top: 3px; }
+
+  /* ── PRODUCTS ── */
+  .products { background: var(--gray-100); }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  .product-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: box-shadow .25s, transform .25s;
+    border: 1px solid var(--gray-300);
+  }
+  .product-card:hover { box-shadow: 0 8px 32px rgba(59,109,17,0.12); transform: translateY(-4px); }
+  .product-img {
+    background: var(--green-50);
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .product-img .p-icon { font-size: 56px; }
+  .badge-new {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--green-800);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .badge-sale {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: #d85a30;
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .product-body { padding: 16px; }
+  .product-body h3 { font-size: 15px; font-weight: 600; color: var(--text); }
+  .product-body .cat { font-size: 12px; color: var(--gray-600); margin-top: 2px; }
+  .product-body .stars { color: #f5a623; font-size: 13px; margin-top: 6px; }
+  .product-body .price-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .product-body .price { font-size: 18px; font-weight: 700; color: var(--green-800); }
+  .product-body .old-price { font-size: 13px; color: var(--gray-600); text-decoration: line-through; }
+  .btn-add {
+    width: 100%;
+    margin-top: 12px;
+    background: var(--green-50);
+    color: var(--green-800);
+    border: 1.5px solid var(--green-200);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Hind Siliguri', sans-serif;
+    transition: all .2s;
+  }
+  .btn-add:hover { background: var(--green-800); color: var(--white); border-color: var(--green-800); }
+
+  /* ── FEATURES ── */
+  .features { background: var(--green-800); }
+  .features .section-header h2 { color: var(--white); }
+  .features .section-header p { color: var(--green-100); }
+  .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .feat-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: background .25s;
+  }
+  .feat-card:hover { background: rgba(255,255,255,0.14); }
+  .feat-card .f-icon { font-size: 36px; margin-bottom: 14px; display: block; }
+  .feat-card h4 { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .feat-card p { font-size: 13px; color: var(--green-100); line-height: 1.65; }
+
+  /* ── ABOUT ── */
+  .about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-visual {
+    background: var(--green-50);
+    border-radius: 24px;
+    padding: 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    background: var(--green-100);
+    border-radius: 50%;
+  }
+  .about-visual .big-icon { font-size: 96px; position: relative; z-index: 1; }
+  .about-visual h3 { font-size: 20px; font-weight: 700; color: var(--green-800); margin-top: 16px; position: relative; z-index: 1; }
+  .about-visual p { font-size: 14px; color: var(--green-600); margin-top: 6px; position: relative; z-index: 1; }
+  .about-content h2 { font-size: 32px; font-weight: 700; color: var(--green-900); margin-bottom: 16px; }
+  .about-content p { font-size: 15px; color: var(--gray-600); line-height: 1.8; margin-bottom: 20px; }
+  .about-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+  .about-list li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--text); }
+  .about-list li::before {
+    content: '✓';
+    display: flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px;
+    background: var(--green-100);
+    color: var(--green-800);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--green-50); }
+  .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .test-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--gray-300);
+  }
+  .test-card .stars { color: #f5a623; font-size: 16px; margin-bottom: 12px; }
+  .test-card p { font-size: 14px; color: var(--gray-600); line-height: 1.7; margin-bottom: 16px; }
+  .test-card .author { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--green-100);
+    color: var(--green-800);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .test-card .author-info h5 { font-size: 14px; font-weight: 600; color: var(--text); }
+  .test-card .author-info span { font-size: 12px; color: var(--gray-600); }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
+  .contact-info h3 { font-size: 22px; font-weight: 700; color: var(--green-900); margin-bottom: 16px; }
+  .contact-info p { font-size: 15px; color: var(--gray-600); line-height: 1.75; margin-bottom: 28px; }
+  .contact-items { display: flex; flex-direction: column; gap: 14px; }
+  .c-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--green-50);
+    border-radius: 12px;
+  }
+  .c-item .ci { font-size: 22px; }
+  .c-item h5 { font-size: 13px; font-weight: 600; color: var(--green-800); }
+  .c-item span { font-size: 13px; color: var(--green-600); }
+  .contact-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .contact-form input, .contact-form select, .contact-form textarea {
+    padding: 13px 16px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Hind Siliguri', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color .2s;
+    width: 100%;
+  }
+  .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--green-400);
+  }
+  .contact-form textarea { height: 120px; resize: vertical; }
+  .contact-form button {
+    background: var(--green-800);
+    color: var(--white);
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Hind Siliguri', sans-serif;
+    transition: background .2s, transform .15s;
+  }
+  .contact-form button:hover { background: var(--green-900); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-900);
+    color: var(--green-100);
+    padding: 56px 5% 28px;
+  }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+  .footer-brand .brand-name { font-size: 22px; color: var(--white); font-weight: 700; margin-bottom: 12px; display: block; }
+  .footer-brand p { font-size: 14px; color: var(--green-100); line-height: 1.7; max-width: 280px; }
+  .footer-social { display: flex; gap: 10px; margin-top: 16px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    color: var(--white);
+    text-decoration: none;
+    transition: background .2s;
+  }
+  .social-btn:hover { background: var(--green-600); }
+  .footer-col h4 { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a { color: var(--green-100); text-decoration: none; font-size: 14px; transition: color .2s; }
+  .footer-col ul li a:hover { color: var(--white); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; }
+  .footer-bottom p { font-size: 13px; color: var(--green-100); }
+
+  /* ── BACK TO TOP ── */
+  .back-top {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    background: var(--green-800);
+    color: var(--white);
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    transition: background .2s, transform .2s;
+    z-index: 99;
+  }
+  .back-top:hover { background: var(--green-900); transform: translateY(-3px); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 48px 4% 40px; }
+    .hero-image-wrap { display: none; }
+    .hero h1 { font-size: 30px; }
+    .about-grid, .contact-grid, .footer-top { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { gap: 24px; }
+    section { padding: 48px 4%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="brand">
+    <div class="brand-icon">🌿</div>
+    <span class="brand-name">Green<span>Shop</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#categories">ক্যাটাগরি</a></li>
+    <li><a href="#products">পণ্যসমূহ</a></li>
+    <li><a href="#about">আমাদের সম্পর্কে</a></li>
+    <li><a href="#contact">যোগাযোগ</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-cart">🛒 কার্ট (০)</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">🎉 নতুন কালেকশন এসেছে</div>
+    <h1>সেরা পণ্য, সেরা দামে <span class="accent">আপনার দোরগোড়ায়</span></h1>
+    <p>আমাদের কাছে পাবেন সর্বোচ্চ মানের পণ্য, দ্রুত ডেলিভারি, এবং সহজ রিটার্ন পলিসি। আজই শুরু করুন আপনার স্বপ্নের কেনাকাটা।</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">কেনাকাটা শুরু করুন →</a>
+      <a href="#about" class="btn-secondary">আরো জানুন</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="num">৫০০+</span><span class="lbl">পণ্য</span></div>
+      <div class="stat-item"><span class="num">১০,০০০+</span><span class="lbl">সন্তুষ্ট গ্রাহক</span></div>
+      <div class="stat-item"><span class="num">৪.৯★</span><span class="lbl">রেটিং</span></div>
+    </div>
+  </div>
+  <div class="hero-image-wrap">
+    <div class="hero-badge">🔥 আজকের অফার</div>
+    <div class="hero-card-main">
+      <div class="icon-big">🛍️</div>
+      <h3>নতুন পণ্য এসেছে</h3>
+      <p>গ্রীষ্মকালীন কালেকশন ২০২৪</p>
+    </div>
+    <div class="hero-badge-2">🚚 ফ্রি ডেলিভারি ৫০০৳+</div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span>✨ ফ্রি ডেলিভারি ৫০০৳ এর উপরে</span>
+    <span class="dot">●</span>
+    <span>🔄 ৭ দিনের মধ্যে রিটার্ন</span>
+    <span class="dot">●</span>
+    <span>💳 নিরাপদ পেমেন্ট গ্যারান্টি</span>
+    <span class="dot">●</span>
+    <span>📦 ২৪ ঘণ্টায় ডেলিভারি</span>
+    <span class="dot">●</span>
+    <span>🎁 প্রতিটি অর্ডারে গিফট ভাউচার</span>
+    <span class="dot">●</span>
+    <span>✨ ফ্রি ডেলিভারি ৫০০৳ এর উপরে</span>
+    <span class="dot">●</span>
+    <span>🔄 ৭ দিনের মধ্যে রিটার্ন</span>
+    <span class="dot">●</span>
+    <span>💳 নিরাপদ পেমেন্ট গ্যারান্টি</span>
+    <span class="dot">●</span>
+    <span>📦 ২৪ ঘণ্টায় ডেলিভারি</span>
+    <span class="dot">●</span>
+    <span>🎁 প্রতিটি অর্ডারে গিফট ভাউচার</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-header">
+    <span class="section-tag">ক্যাটাগরি</span>
+    <h2>সব ধরনের পণ্য একসাথে</h2>
+    <p>আপনার পছন্দের ক্যাটাগরি বেছে নিন</p>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card"><span class="icon">👗</span><h4>পোশাক</h4><p>১২০+ পণ্য</p></div>
+    <div class="cat-card"><span class="icon">📱</span><h4>ইলেকট্রনিক্স</h4><p>৮৫+ পণ্য</p></div>
+    <div class="cat-card"><span class="icon">🏠</span><h4>হোম ডেকোর</h4><p>৬৫+ পণ্য</p></div>
+    <div class="cat-card"><span class="icon">💄</span><h4>বিউটি</h4><p>৯০+ পণ্য</p></div>
+    <div class="cat-card"><span class="icon">🎒</span><h4>ব্যাগ</h4><p>৪৫+ পণ্য</p></div>
+    <div class="cat-card"><span class="icon">🌿</span><h4>অর্গানিক</h4><p>৩৫+ পণ্য</p></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-header">
+    <span class="section-tag">জনপ্রিয়</span>
+    <h2>বেস্টসেলার পণ্যসমূহ</h2>
+    <p>আমাদের সবচেয়ে বেশি বিক্রিত পণ্যগুলো দেখুন</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img"><span class="p-icon">👗</span><span class="badge-new">নতুন</span></div>
+      <div class="product-body">
+        <h3>গ্রীষ্মকালীন পোশাক</h3>
+        <p class="cat">পোশাক কালেকশন</p>
+        <div class="stars">★★★★★ (৪.৯)</div>
+        <div class="price-row"><span class="price">৳ ৮৫০</span></div>
+        <button class="btn-add">কার্টে যোগ করুন</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><span class="p-icon">📱</span><span class="badge-sale">সেল</span></div>
+      <div class="product-body">
+        <h3>স্মার্টফোন কভার</h3>
+        <p class="cat">ইলেকট্রনিক্স এক্সেসরিজ</p>
+        <div class="stars">★★★★☆ (৪.৫)</div>
+        <div class="price-row"><span class="price">৳ ৩৫০</span><span class="old-price">৳ ৫০০</span></div>
+        <button class="btn-add">কার্টে যোগ করুন</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><span class="p-icon">🏮</span></div>
+      <div class="product-body">
+        <h3>হোম ডেকোর সেট</h3>
+        <p class="cat">ঘর সাজানোর পণ্য</p>
+        <div class="stars">★★★★★ (৫.০)</div>
+        <div class="price-row"><span class="price">৳ ১,২০০</span></div>
+        <button class="btn-add">কার্টে যোগ করুন</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><span class="p-icon">💄</span><span class="badge-new">নতুন</span></div>
+      <div class="product-body">
+        <h3>স্কিনকেয়ার প্যাক</h3>
+        <p class="cat">বিউটি ও কেয়ার</p>
+        <div class="stars">★★★★★ (৪.৮)</div>
+        <div class="price-row"><span class="price">৳ ৯৫০</span></div>
+        <button class="btn-add">কার্টে যোগ করুন</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><span class="p-icon">🎒</span><span class="badge-sale">৩০% ছাড়</span></div>
+      <div class="product-body">
+        <h3>লেদার ব্যাগ</h3>
+        <p class="cat">ব্যাগ কালেকশন</p>
+        <div class="stars">★★★★☆ (৪.৬)</div>
+        <div class="price-row"><span class="price">৳ ১,৭৫০</span><span class="old-price">৳ ২,৫০০</span></div>
+        <button class="btn-add">কার্টে যোগ করুন</button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><span class="p-icon">🌿</span></div>
+      <div class="product-body">
+        <h3>অর্গানিক টি-সেট</h3>
+        <p class="cat">অর্গানিক পণ্য</p>
+        <div class="stars">★★★★★ (৪.৭)</div>
+        <div class="price-row"><span class="price">৳ ৬৫০</span></div>
+        <button class="btn-add">কার্টে যোগ করুন</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="section-header">
+    <span class="section-tag" style="background:rgba(255,255,255,0.15);color:#EAF3DE;">কেন আমরা</span>
+    <h2>কেন GreenShop বেছে নেবেন?</h2>
+    <p>আমরা সেরা অভিজ্ঞতা নিশ্চিত করি</p>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <span class="f-icon">🚀</span>
+      <h4>দ্রুত ডেলিভারি</h4>
+      <p>ঢাকায় ২৪ ঘণ্টা এবং সারা বাংলাদেশে ৩-৫ কার্যদিবসের মধ্যে ডেলিভারি।</p>
+    </div>
+    <div class="feat-card">
+      <span class="f-icon">🛡️</span>
+      <h4>মানের নিশ্চয়তা</h4>
+      <p>প্রতিটি পণ্য কঠোর মান নিয়ন্ত্রণ প্রক্রিয়ার মধ্য দিয়ে যায়।</p>
+    </div>
+    <div class="feat-card">
+      <span class="f-icon">🔄</span>
+      <h4>সহজ রিটার্ন</h4>
+      <p>পণ্য পছন্দ না হলে ৭ দিনের মধ্যে বিনা প্রশ্নে ফেরত নেওয়া হয়।</p>
+    </div>
+    <div class="feat-card">
+      <span class="f-icon">💬</span>
+      <h4>২৪/৭ সাপোর্ট</h4>
+      <p>যেকোনো সমস্যায় আমাদের টিম সর্বদা আপনার পাশে আছে।</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="big-icon">🏪</div>
+      <h3>GreenShop Bangladesh</h3>
+      <p>২০১৫ সাল থেকে সেবায় নিয়োজিত</p>
+    </div>
+    <div class="about-content">
+      <span class="section-tag">আমাদের সম্পর্কে</span>
+      <h2>বিশ্বস্ততায় আমরা অটল</h2>
+      <p>আমরা ২০১৫ সাল থেকে বাংলাদেশের মানুষদের কাছে সর্বোচ্চ মানের পণ্য পৌঁছে দিচ্ছি। আমাদের লক্ষ্য হলো আপনার কেনাকাটার অভিজ্ঞতাকে সহজ, আনন্দময় এবং নির্ভরযোগ্য করে তোলা।</p>
+      <ul class="about-list">
+        <li>১০,০০০ এরও বেশি সন্তুষ্ট গ্রাহক</li>
+        <li>৫০০ এরও বেশি মানসম্পন্ন পণ্য</li>
+        <li>সারা বাংলাদেশে ডেলিভারি সেবা</li>
+        <li>বিশ্বস্ত ও যাচাইকৃত সাপ্লায়ার থেকে পণ্য সংগ্রহ</li>
+        <li>পরিবেশবান্ধব প্যাকেজিং ব্যবহার</li>
+      </ul>
+      <a href="#contact" class="btn-primary">আমাদের সাথে যোগাযোগ করুন →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <span class="section-tag">গ্রাহক মতামত</span>
+    <h2>আমাদের গ্রাহকরা কী বলেন</h2>
+    <p>হাজারো সন্তুষ্ট গ্রাহকের বিশ্বাসে আমরা এগিয়ে যাচ্ছি</p>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p>পণ্যের মান অসাধারণ! প্রতিটি পণ্য ছবির মতোই এসেছে এবং ডেলিভারিও অনেক দ্রুত ছিল। অবশ্যই আবার কিনব।</p>
+      <div class="author"><div class="avatar">রহ</div><div class="author-info"><h5>রহিমা বেগম</h5><span>ঢাকা, বাংলাদেশ</span></div></div>
+    </div>
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p>GreenShop থেকে কেনাকাটা করা সত্যিই অনেক সুবিধাজনক। পেমেন্ট প্রক্রিয়া সহজ এবং পণ্যের মান নিয়ে কোনো অভিযোগ নেই।</p>
+      <div class="author"><div class="avatar">কা</div><div class="author-info"><h5>কামরুল হাসান</h5><span>চট্টগ্রাম, বাংলাদেশ</span></div></div>
+    </div>
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p>অনেক ভালো শপ! কাস্টমার সার্ভিস অনেক সহায়ক ছিলেন। পণ্যটি ঠিকঠাক সময়ে পেয়েছি। সবাইকে সুপারিশ করব।</p>
+      <div class="author"><div class="avatar">সু</div><div class="author-info"><h5>সুমাইয়া আক্তার</h5><span>সিলেট, বাংলাদেশ</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <span class="section-tag">যোগাযোগ</span>
+    <h2>আমাদের সাথে কথা বলুন</h2>
+    <p>যেকোনো প্রশ্ন বা সহায়তার জন্য আমরা সর্বদা প্রস্তুত</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>আমাদের খুঁজে পাবেন</h3>
+      <p>আমাদের সাথে যেকোনো মাধ্যমে যোগাযোগ করুন। আমরা সর্বদা আপনার সেবায় নিয়োজিত।</p>
+      <div class="contact-items">
+        <div class="c-item"><span class="ci">📍</span><div><h5>ঠিকানা</h5><span>১২৩, গ্রিন রোড, ধানমন্ডি, ঢাকা-১২০৫</span></div></div>
+        <div class="c-item"><span class="ci">📞</span><div><h5>ফোন</h5><span>+880 1700-000000</span></div></div>
+        <div class="c-item"><span class="ci">✉️</span><div><h5>ইমেইল</h5><span>info@greenshop.com.bd</span></div></div>
+        <div class="c-item"><span class="ci">🕐</span><div><h5>সেবার সময়</h5><span>প্রতিদিন সকাল ৯টা — রাত ১০টা</span></div></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <input type="text" placeholder="আপনার নাম *" required />
+        <input type="tel" placeholder="ফোন নম্বর *" required />
+      </div>
+      <input type="email" placeholder="ইমেইল অ্যাড্রেস" />
+      <select>
+        <option value="">বিষয় বেছে নিন</option>
+        <option>পণ্য সম্পর্কে জিজ্ঞাসা</option>
+        <option>অর্ডার ট্র্যাকিং</option>
+        <option>রিটার্ন ও রিফান্ড</option>
+        <option>অন্যান্য</option>
+      </select>
+      <textarea placeholder="আপনার বার্তা লিখুন..."></textarea>
+      <button type="submit">বার্তা পাঠান ✉️</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="brand-name">🌿 GreenShop</span>
+      <p>আমরা বিশ্বাস করি যে মানসম্পন্ন পণ্য সবার নাগালে থাকা উচিত। সেই লক্ষ্যে আমরা কাজ করে যাচ্ছি প্রতিদিন।</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>দ্রুত লিংক</h4>
+      <ul>
+        <li><a href="#categories">ক্যাটাগরি</a></li>
+        <li><a href="#products">পণ্যসমূহ</a></li>
+        <li><a href="#about">আমাদের সম্পর্কে</a></li>
+        <li><a href="#contact">যোগাযোগ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>গ্রাহক সেবা</h4>
+      <ul>
+        <li><a href="#">অর্ডার ট্র্যাক</a></li>
+        <li><a href="#">রিটার্ন পলিসি</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">সাপোর্ট</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>পলিসি</h4>
+      <ul>
+        <li><a href="#">প্রাইভেসি পলিসি</a></li>
+        <li><a href="#">শর্তাবলি</a></li>
+        <li><a href="#">ডেলিভারি তথ্য</a></li>
+        <li><a href="#">পেমেন্ট নিরাপত্তা</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© ২০২৪ GreenShop Bangladesh — সব অধিকার সংরক্ষিত</p>
+    <p>💚 Made with love in Bangladesh</p>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<a href="#" class="back-top" title="উপরে যান">↑</a>
+
+<script>
+  document.querySelectorAll('.btn-add').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.textContent = '✓ যোগ হয়েছে!';
+      this.style.background = 'var(--green-800)';
+      this.style.color = 'var(--white)';
+      this.style.borderColor = 'var(--green-800)';
+      setTimeout(() => {
+        this.textContent = 'কার্টে যোগ করুন';
+        this.style.background = '';
+        this.style.color = '';
+        this.style.borderColor = '';
+      }, 1800);
+    });
+  });
+
+  document.querySelector('.contact-form button').addEventListener('click', function() {
+    this.textContent = '✓ বার্তা পাঠানো হয়েছে!';
+    this.style.background = 'var(--green-400)';
+    setTimeout(() => {
+      this.textContent = 'বার্তা পাঠান ✉️';
+      this.style.background = '';
+    }, 2500);
+  });
+</script>
+</body>
+</html>
